@@ -57,7 +57,7 @@ final class MysticJadePlugin implements LifecycleInterface, ThemeSourceInterface
     /**
      * A theme plugin subscribes to no events.
      *
-     * @return array<class-string, string> Always empty.
+     * @return array<class-string, string|callable> Always empty.
      */
     public function subscribedEvents(): array
     {
