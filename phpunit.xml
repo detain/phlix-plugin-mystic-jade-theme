@@ -8,6 +8,7 @@
          failOnWarning="true"
          cacheDirectory=".phpunit.cache"
          beStrictAboutOutputDuringTests="true"
+         displayDetailsOnPhpunitNotices="true"
 >
     <testsuites>
         <testsuite name="default">
