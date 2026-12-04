@@ -117,7 +117,19 @@ final class MysticJadePlugin implements LifecycleInterface, ThemeSourceInterface
                     '--text-faint' => '#668277',
                     '--text-on-accent' => '#02100d',
 
-                    // Borders
+                    // Borders — mystic-green hairlines; boundary law carried by the
+                    // contrast twin tests/TokenContrastTest.php [S-themes-22].
+                    // Measured on the seven graded grounds, --border sits
+                    // 1.07..1.42:1 and --border-strong 1.53..2.04:1 — below WCAG 1.4.11's
+                    // 3:1 non-text floor on every ground. phlix-ui paints the
+                    // tiers as elevation seams (var(--border) rules,
+                    // var(--border-strong) card and menu outlines) while its
+                    // src/tokens/contrast.test.ts designates --border* as
+                    // decoration; this palette keeps the hairline posture, the
+                    // ramp stays strict (subtle < border < strong), and every
+                    // sub-floor pair is stated as BOUNDARY_DEBT in the twin —
+                    // an owner-gated 3:1 lift of --border-strong reddens that
+                    // debt law into positive law the moment it lands.
                     '--border' => '#1a3028',
                     '--border-subtle' => '#101e19',
                     '--border-strong' => '#2a4a3c',

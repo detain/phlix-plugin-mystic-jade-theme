@@ -80,6 +80,28 @@ the plugin loader manages its own per-plugin vendor directory.
 | `--border-subtle` | `#101e19` | Subtle borders |
 | `--border-strong` | `#2a4a3c` | Emphasized borders |
 
+### Boundary contrast posture [S-themes-22]
+
+Measured against the seven graded surfaces
+`tests/TokenContrastTest.php` grades (the elevation stack, both composited
+glass layers, and the input fill), the graded boundary tiers are
+`--border` `#1a3028` at 1.07..1.42:1 and `--border-strong` `#2a4a3c` at 1.53..2.04:1;
+`--border-subtle` `#101e19` is inner-separator decoration, pinned only by
+the luminance-ramp law. These are decorative hairlines — below WCAG
+1.4.11's 3:1 non-text floor on every ground — and deliberately so until
+the owner rules on a boundary lift; no shipped hex moves here.
+
+Where the host paints it: phlix-ui sets `var(--border)` panel and control
+rules and `var(--border-strong)` card and menu outlines (77
+`var(--border-strong)` seats across 55 files, e.g. `MediaCard.vue`,
+`UserMenu.vue`, `AuthCard.vue`), while its static contrast lock
+`src/tokens/contrast.test.ts` designates `--border*` decorative and grades
+no boundary ratio. The theme-side twin carries the duty: every sub-floor
+pair is pinned as measured `BOUNDARY_DEBT`, and a `--border-strong` lift
+that clears 3:1 reddens that debt law, forcing each row's retirement into
+positive law. The luminance ramp subtle < border < strong stays strict
+either way.
+
 ### Atmosphere
 
 | Token | Value | Usage |
