@@ -81,7 +81,7 @@ final class MysticJadePlugin implements LifecycleInterface, ThemeSourceInterface
     {
         return [
             [
-                'id' => self::SOURCE_NAME,
+                'id' => 'mystic-jade',
                 'name' => 'Mystic Jade',
                 'dark' => true,
                 'extends' => 'midnight',
