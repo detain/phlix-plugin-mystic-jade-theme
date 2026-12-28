@@ -7,6 +7,27 @@ sample theme is the reference holder of this history surface — so every later
 change in this repo has a readable home beyond the git log.
 
 ## [Unreleased]
+### jade85 — PHP 8.5 compatibility wave: verified, no code change needed (2026-12-27)
+
+Owner ruling 2026-12-27 put every phlix repo through a PHP 8.5 compatibility
+wave. The audit outcome for this plugin is **already compatible**:
+`composer.json` declares `"php": ">=8.3"` with an open ceiling and no
+`config.platform` pin, the committed lock's platform clause is `php >=8.3`,
+and `.github/workflows/test.yml` has carried the 8.5 matrix leg since pre-wave
+commit `553d7f0` (2026-11-13) — so no constraint or source edit was required.
+This entry is the record the wave owes, curing `jade85-r1-01`: the lane ran
+green gates (battery logs under `/tmp/px-85-phlix-plugin-mystic-jade-theme/`)
+but left no artifact in the repo tying them to a change.
+
+Full gate battery re-run on both runtimes (cure logs under
+`/tmp/px-85-cure-mystic/`): PHPUnit 54 tests / 1320 assertions OK on both
+8.3.38 and 8.5.14; PHPStan `[OK] No errors` on both (the 8.3 log additionally
+carries an environment-only `phpstan_turbo` extension-version NOTE — the
+accelerator stays inactive and analysis is unaffected); PHPCS exit 0 on both;
+`composer check-platform-reqs` all-success under PHP 8.5.14 with
+`composer install` against the committed lock clean on 8.5; security audit
+passes on the whole 31-package lock on both.
+
 ### S-themes-19 — Dead-alias law, README palette drift guard, lifecycle standard (2026-12-10)
 
 Family test laws ported per S-themes-19. (1) Dead colour-alias law — shipped
