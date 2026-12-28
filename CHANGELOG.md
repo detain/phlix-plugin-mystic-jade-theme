@@ -19,14 +19,21 @@ This entry is the record the wave owes, curing `jade85-r1-01`: the lane ran
 green gates (battery logs under `/tmp/px-85-phlix-plugin-mystic-jade-theme/`)
 but left no artifact in the repo tying them to a change.
 
-Full gate battery re-run on both runtimes (cure logs under
-`/tmp/px-85-cure-mystic/`): PHPUnit 54 tests / 1320 assertions OK on both
+Full gate battery re-run on both runtimes against a vendor tree genuinely
+built by the PHP 8.5 binary (cure logs under `/tmp/px-85-cure-mystic/`). A
+follow-up review found the wave's original 8.5 install evidence was a no-op —
+its log read "Nothing to install, update or remove", so the 8.5 gates had run
+on the tree the 8.3 binary materialized. Cured by removing `vendor/` and
+re-running `composer install` with the PHP 8.5.14 composer against the
+committed lock: `composer-install-85.log` records "Package operations:
+31 installs, 0 updates, 0 removals", and every gate below was then re-run on
+that 8.5-installed tree. PHPUnit 54 tests / 1320 assertions OK on both
 8.3.38 and 8.5.14; PHPStan `[OK] No errors` on both (the 8.3 log additionally
 carries an environment-only `phpstan_turbo` extension-version NOTE — the
 accelerator stays inactive and analysis is unaffected); PHPCS exit 0 on both;
-`composer check-platform-reqs` all-success under PHP 8.5.14 with
-`composer install` against the committed lock clean on 8.5; security audit
-passes on the whole 31-package lock on both.
+`composer check-platform-reqs` all-success under PHP 8.5.14; security audit
+(`scripts/security-audit-check.php`) passes on the whole 31-package lock on
+both.
 
 ### S-themes-19 — Dead-alias law, README palette drift guard, lifecycle standard (2026-12-10)
 
