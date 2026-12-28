@@ -152,6 +152,21 @@ The `--accent-*` ramp carries one teal hue. `--accent-text` is an
 accent-tinted foreground for text sitting on the dark surfaces — the text
 color for chips filled with solid `--accent` is `--text-on-accent`.
 
+### Palette drift: why this ramp stayed put [themes-038, phlix-themes::S-themes-016]
+
+Until 2026-12-28 this ramp's `--accent-hover` `#5eead4` and
+`--accent-active` `#14b8a6` were byte-identical with Emerald Abyss's, the
+two `--accent` values (`#2dd4bf` vs `#2dd4a8`) differed only in the blue
+channel, and both focus rings shared the `rgba(45, 212, *)` base — in the
+appearance gallery the themes separated by surface hue alone. The owner
+ruled (phlix-themes::S-themes-016) that **Emerald Abyss moves** and this
+teal ramp is the canonical one: Mystic Jade's docs declare teal its
+identity, while Emerald Abyss's name promises emerald. Emerald rotated to
+a true emerald green (hue ~148), 24 degrees clear of this hue-172 teal.
+**No value changes here** — this is the ramp that was kept. The two themes
+are now separable beyond surface hue alone; every AA / ring / adjacency
+figure on the moved side was re-measured green.
+
 ## Requirements
 
 - PHP >= 8.3

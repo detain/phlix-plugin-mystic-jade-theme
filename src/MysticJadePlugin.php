@@ -95,6 +95,14 @@ final class MysticJadePlugin implements LifecycleInterface, ThemeSourceInterface
                     // the same tint accent text already reads in. The alias is
                     // deliberate, not a copy-paste slip — any retune of either
                     // literal is a theme-value move and owner-gated.
+                    // Theme identity [themes-038]: this ramp's hover/active
+                    // steps were byte-identical with emerald-abyss's until
+                    // 2026-12-28, when the owner ruled (phlix-themes::
+                    // S-themes-016) that EMERALD ABYSS moves and this teal
+                    // ramp is the canonical one — emerald rotated to a true
+                    // emerald green (hue ~148), 24 degrees clear of this
+                    // hue-172 teal. No value changes here; the two themes
+                    // now separate beyond surface hue alone.
                     '--accent' => '#2dd4bf',
                     '--accent-hover' => '#5eead4',
                     '--accent-active' => '#14b8a6',
