@@ -59,7 +59,7 @@ the plugin loader manages its own per-plugin vendor directory.
 | `--accent-hover` | `#5eead4` | Hover state accent |
 | `--accent-active` | `#14b8a6` | Active/pressed state |
 | `--accent-soft` | `rgba(45, 212, 191, 0.12)` | Soft accent-tinted fills |
-| `--accent-ring` | `rgba(45, 212, 191, 0.6)` | Focus ring color |
+| `--accent-ring` | `rgba(45, 212, 191, 0.60)` | Focus ring color |
 | `--accent-text` | `#5eead4` | Accent-tinted foreground text on the dark surfaces |
 
 ### Text Colors
@@ -69,7 +69,7 @@ the plugin loader manages its own per-plugin vendor directory.
 | `--text` | `#e8f5f0` | Primary text |
 | `--text-muted` | `#9cb8ac` | Secondary text |
 | `--text-subtle` | `#779889` | Tertiary text |
-| `--text-faint` | `#668277` | Disabled/hint text (placeholder ink — AA-pinned, see `tests/TokenContrastTest.php`) |
+| `--text-faint` | `#6f8e82` | Disabled/hint text (placeholder ink — AA-pinned on every painted ground, see `tests/TokenContrastTest.php`; themes-026 lift 2026-12-28) |
 | `--text-on-accent` | `#02100d` | Dark ink drawn on solid `--accent` fills (buttons, badges) |
 
 ### Border Colors

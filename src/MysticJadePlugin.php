@@ -99,7 +99,9 @@ final class MysticJadePlugin implements LifecycleInterface, ThemeSourceInterface
                     '--accent-hover' => '#5eead4',
                     '--accent-active' => '#14b8a6',
                     '--accent-soft' => 'rgba(45, 212, 191, 0.12)',
-                    '--accent-ring' => 'rgba(45, 212, 191, 0.6)',
+                    // Two-decimal alpha style per themes-044 (S-themes-009,
+                    // 2026-12-28, citing DSYS-009); the value is unchanged.
+                    '--accent-ring' => 'rgba(45, 212, 191, 0.60)',
                     '--accent-text' => '#5eead4',
 
                     // Background + elevation stack
@@ -114,7 +116,14 @@ final class MysticJadePlugin implements LifecycleInterface, ThemeSourceInterface
                     '--text' => '#e8f5f0',
                     '--text-muted' => '#9cb8ac',
                     '--text-subtle' => '#779889',
-                    '--text-faint' => '#668277',
+                    // Faintest tier. The themes-026 lift wave (S-themes-009,
+                    // 2026-12-28, citing DSYS-006) raised this ink #668277 ->
+                    // #6f8e82: the PAINTED --surface-2 placeholder pair
+                    // (phlix-ui CommandPalette.vue) moved 4.09 -> 4.78:1,
+                    // clearing AA, with the subtle>faint ramp intact
+                    // (4.78 < 5.41 there). Raw --surface-3 (4.19:1) stays the
+                    // stated never-painted exclusion in the twin.
+                    '--text-faint' => '#6f8e82',
                     '--text-on-accent' => '#02100d',
 
                     // Borders — mystic-green hairlines; boundary law carried by the

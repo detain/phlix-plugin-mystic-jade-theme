@@ -108,13 +108,13 @@ final class TokenContrastTest extends TestCase
     /**
      * theme id => ground => ink => measured ratio. Every pair here is a
      * documented, pinned, DELIBERATE gap: the ink does not clear AA raw on
-     * that ground at the shipped values. These rows are NOT all unreachable
-     * pairs: the command-palette placeholder ink (--text-faint on
-     * --surface-2) IS painted today by phlix-ui
-     * src/components/CommandPalette.vue and is carried here KNOWINGLY
-     * SUB-AA at an owner-frozen value — debt pending the owner-side token
-     * lift, marked inline where a palette ships it. The remaining rows are
-     * grounds the ui does not paint that ink on.
+     * that ground at the shipped values. These rows are grounds the ui does
+     * not paint that ink on. The PAINTED command-palette placeholder pair
+     * (--text-faint on --surface-2, phlix-ui src/components/CommandPalette.vue)
+     * this table used to carry KNOWINGLY SUB-AA at an owner-frozen value was
+     * cleared by the themes-026 token lift (S-themes-009, 2026-12-28, citing
+     * DSYS-006) — 4.09 -> 4.78:1 — and its carve-out retired with it, per the
+     * lift-wave law that a lifted row is deleted, never re-added.
      * testStatedNotPinnedExclusionsRemainBelowTheFloor reddens the moment
      * the arithmetic changes so the carve-out must be re-decided.
      *
@@ -122,10 +122,10 @@ final class TokenContrastTest extends TestCase
      */
     private const STATED_NOT_PINNED = [
         'mystic-jade' => [
-            # PAINTED cmdk-placeholder pair (phlix-ui CommandPalette.vue):
-            # knowingly sub-AA at an owner-frozen value — token lift pending.
-            '--surface-2' => ['--text-faint' => 4.09],
-            '--surface-3' => ['--text-faint' => 3.59],
+            # Never-painted ground: the ui does not place --text-faint on the
+            # raw --surface-3 panel. Re-pinned for the lifted faint ink
+            # (#6f8e82, S-themes-009): 3.59 -> 4.19:1, still sub-AA.
+            '--surface-3' => ['--text-faint' => 4.19],
         ],
     ];
 
